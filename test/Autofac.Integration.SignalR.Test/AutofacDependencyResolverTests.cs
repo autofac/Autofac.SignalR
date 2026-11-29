@@ -6,7 +6,7 @@ namespace Autofac.Integration.SignalR.Test;
 public class AutofacDependencyResolverTests
 {
     [Fact]
-    public void NullLifetimeScopeThrowsException()
+    public void Ctor_NullLifetimeScope()
     {
         var exception = Assert.Throws<ArgumentNullException>(
             () => new AutofacDependencyResolver(null!));

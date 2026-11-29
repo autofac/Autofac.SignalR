@@ -6,10 +6,10 @@ using Microsoft.AspNet.SignalR.Messaging;
 
 namespace Autofac.Integration.SignalR.Specification.Test;
 
-public class AutofacDependencyResolverFixture
+public class DependencyResolverTests
 {
     [Fact]
-    public void CurrentPropertyExposesTheCorrectResolver()
+    public void CurrentReturnsResolverSetOnGlobalHost()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
@@ -20,7 +20,7 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void ProvidedLifetimeScopeExposed()
+    public void LifetimeScopeReturnsProvidedScope()
     {
         var container = new ContainerBuilder().Build();
         var dependencyResolver = new AutofacDependencyResolver(container);
@@ -29,7 +29,7 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void GetServiceReturnsNullForUnregisteredService()
+    public void GetServiceUnregisteredServiceReturnsNull()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
@@ -53,7 +53,7 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void GetServicesReturnsNullForUnregisteredService()
+    public void GetServicesUnregisteredServiceReturnsNull()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
@@ -77,7 +77,7 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void CanResolveDefaultServices()
+    public void GetServiceReturnsSignalRDefaultService()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
@@ -88,7 +88,7 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void CanOverrideDefaultServices()
+    public void GetServiceRegisteredServiceOverridesSignalRDefault()
     {
         var builder = new ContainerBuilder();
         var messageBus = Substitute.For<IMessageBus>();

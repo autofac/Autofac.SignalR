@@ -7,10 +7,10 @@ using Microsoft.AspNet.SignalR;
 
 namespace Autofac.Integration.SignalR.Specification.Test;
 
-public class RegistrationExtensionsFixture
+public class AssemblyScanningTests
 {
     [Fact]
-    public void RegisterHubsFindHubInterfaces()
+    public void RegisterHubsRegistersHubsInAssembly()
     {
         var builder = new ContainerBuilder();
 
@@ -22,7 +22,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void HubRegistrationsAreExternallyOwned()
+    public void RegisterHubsRegistersHubsAsExternallyOwned()
     {
         var builder = new ContainerBuilder();
         builder.RegisterHubs(Assembly.GetExecutingAssembly());
@@ -36,7 +36,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void RegisterConnectionsFindConnectionInterfaces()
+    public void RegisterPersistentConnectionsRegistersConnectionsInAssembly()
     {
         var builder = new ContainerBuilder();
 
@@ -48,7 +48,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void ConnectionRegistrationsAreExternallyOwned()
+    public void RegisterPersistentConnectionsRegistersConnectionsAsExternallyOwned()
     {
         var builder = new ContainerBuilder();
         builder.RegisterPersistentConnections(Assembly.GetExecutingAssembly());
