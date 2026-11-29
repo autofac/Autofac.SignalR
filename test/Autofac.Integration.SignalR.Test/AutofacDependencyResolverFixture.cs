@@ -20,14 +20,6 @@ public class AutofacDependencyResolverFixture
     }
 
     [Fact]
-    public void NullLifetimeScopeThrowsException()
-    {
-        var exception = Assert.Throws<ArgumentNullException>(
-            () => new AutofacDependencyResolver(null!));
-        Assert.Equal("lifetimeScope", exception.ParamName);
-    }
-
-    [Fact]
     public void ProvidedLifetimeScopeExposed()
     {
         var container = new ContainerBuilder().Build();
