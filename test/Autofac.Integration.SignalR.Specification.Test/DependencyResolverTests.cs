@@ -20,23 +20,16 @@ public class DependencyResolverTests
     }
 
     [Fact]
-    public void LifetimeScopeReturnsProvidedScope()
+    public void GetServiceRegisteredServiceOverridesSignalRDefault()
     {
-        var container = new ContainerBuilder().Build();
-        var dependencyResolver = new AutofacDependencyResolver(container);
+        var builder = new ContainerBuilder();
+        var messageBus = Substitute.For<IMessageBus>();
+        builder.RegisterInstance(messageBus);
+        var resolver = new AutofacDependencyResolver(builder.Build());
 
-        Assert.Equal(container, dependencyResolver.LifetimeScope);
-    }
+        var service = resolver.GetService(typeof(IMessageBus));
 
-    [Fact]
-    public void GetServiceUnregisteredServiceReturnsNull()
-    {
-        var container = new ContainerBuilder().Build();
-        var resolver = new AutofacDependencyResolver(container);
-
-        var service = resolver.GetService(typeof(object));
-
-        Assert.Null(service);
+        Assert.Same(messageBus, service);
     }
 
     [Fact]
@@ -53,14 +46,25 @@ public class DependencyResolverTests
     }
 
     [Fact]
-    public void GetServicesUnregisteredServiceReturnsNull()
+    public void GetServiceReturnsSignalRDefaultService()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
 
-        var services = resolver.GetServices(typeof(object));
+        var service = resolver.GetService(typeof(IMessageBus));
 
-        Assert.Null(services);
+        Assert.IsAssignableFrom<IMessageBus>(service);
+    }
+
+    [Fact]
+    public void GetServiceUnregisteredServiceReturnsNull()
+    {
+        var container = new ContainerBuilder().Build();
+        var resolver = new AutofacDependencyResolver(container);
+
+        var service = resolver.GetService(typeof(object));
+
+        Assert.Null(service);
     }
 
     [Fact]
@@ -77,26 +81,22 @@ public class DependencyResolverTests
     }
 
     [Fact]
-    public void GetServiceReturnsSignalRDefaultService()
+    public void GetServicesUnregisteredServiceReturnsNull()
     {
         var container = new ContainerBuilder().Build();
         var resolver = new AutofacDependencyResolver(container);
 
-        var service = resolver.GetService(typeof(IMessageBus));
+        var services = resolver.GetServices(typeof(object));
 
-        Assert.IsAssignableFrom<IMessageBus>(service);
+        Assert.Null(services);
     }
 
     [Fact]
-    public void GetServiceRegisteredServiceOverridesSignalRDefault()
+    public void LifetimeScopeReturnsProvidedScope()
     {
-        var builder = new ContainerBuilder();
-        var messageBus = Substitute.For<IMessageBus>();
-        builder.RegisterInstance(messageBus);
-        var resolver = new AutofacDependencyResolver(builder.Build());
+        var container = new ContainerBuilder().Build();
+        var dependencyResolver = new AutofacDependencyResolver(container);
 
-        var service = resolver.GetService(typeof(IMessageBus));
-
-        Assert.Same(messageBus, service);
+        Assert.Equal(container, dependencyResolver.LifetimeScope);
     }
 }
