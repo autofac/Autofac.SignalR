@@ -5,7 +5,7 @@ using System.Reflection;
 using Autofac.Core;
 using Microsoft.AspNet.SignalR;
 
-namespace Autofac.Integration.SignalR.Test;
+namespace Autofac.Integration.SignalR.Specification.Test;
 
 public class RegistrationExtensionsFixture
 {

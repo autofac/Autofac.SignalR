@@ -4,7 +4,7 @@
 using Microsoft.AspNet.SignalR;
 using Microsoft.AspNet.SignalR.Messaging;
 
-namespace Autofac.Integration.SignalR.Test;
+namespace Autofac.Integration.SignalR.Specification.Test;
 
 public class AutofacDependencyResolverFixture
 {
